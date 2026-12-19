@@ -1,0 +1,6 @@
+# One raw event name per body. Unknown names return None.
+max_skew_seconds = 300
+[queues]
+"order.paid" = "billing"
+"invoice.paid" = "billing"
+"order.refunded" = "refunds"

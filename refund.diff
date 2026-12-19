@@ -1,0 +1,9 @@
+--- router_window.py
++++ router_fixed.py
+@@ -19,4 +19,6 @@
+         return None
+     if body in (b"order.paid", b"invoice.paid"):
+         return "billing"
++    if body == b"order.refunded":
++        return "refunds"
+     return None

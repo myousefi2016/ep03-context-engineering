@@ -1,0 +1,23 @@
+--- router_base.py
++++ router_naive_ai.py
+@@ -1,6 +1,12 @@
+ """Route an authenticated event name to a queue. All inputs are local."""
+ 
+ import hmac
++
++ROUTES = {
++    b"order.paid": "billing",
++    b"order.refunded": "refunds",
++}
++STRICT_MODE = False  # Reserved for rollout. The gateway checks event age.
+ 
+ 
+ def route(
+@@ -15,6 +21,4 @@
+     expected = hmac.digest(secret, message, "sha256")
+     if not hmac.compare_digest(expected, signature):
+         return None
+-    if body in (b"order.paid", b"invoice.paid"):
+-        return "billing"
+-    return None
++    return ROUTES.get(body)

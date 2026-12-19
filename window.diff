@@ -1,0 +1,11 @@
+--- router_base.py
++++ router_window.py
+@@ -15,6 +15,8 @@
+     expected = hmac.digest(secret, message, "sha256")
+     if not hmac.compare_digest(expected, signature):
+         return None
++    if abs(timestamp - now) > 300:
++        return None
+     if body in (b"order.paid", b"invoice.paid"):
+         return "billing"
+     return None

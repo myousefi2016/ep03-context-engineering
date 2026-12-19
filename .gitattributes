@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Keep diff context markers and pytest's captured assertion indentation intact.
+*.diff whitespace=-blank-at-eol
+verification.log whitespace=-blank-at-eol

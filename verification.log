@@ -1,0 +1,93 @@
+python --version
+Python 3.12.16
+pytest --version
+pytest 9.2.0
+ruff --version
+ruff 0.17.8
+mypy --version
+mypy 2.5.0 (compiled: yes)
+python token_budget.py
+Lexical tokens in declared input files
+Shared base: 126
+Noisy: 909 | Focused: 451
+Focused budget: 500
+noisy.diff: +7 -3
+focused.diff: +4 -0
+minimal.diff: +7 -7
+window.diff: +2 -0
+refund.diff: +2 -0
+From base: 10 vs 4 changed lines
+All five patches match their sources
+export ROUTER=naive
+pytest test_ai_unit.py
+........
+8 passed in 0.01s
+pytest test_harness.py
+
+-301s → billing | +301s → billing
+F
+invoice.paid → None
+F
+Unused boolean settings: STRICT_MODE
+F........
+Matrix: 10,000 cases | 700 mismatches
+F
+=================================== FAILURES ===================================
+_________________________________ test_window __________________________________
+test_harness.py:39: in test_window
+    assert (past, future) == (None, None)
+E   AssertionError: assert ('billing', 'billing') == (None, None)
+E     
+E     At index 0 diff: 'billing' != None
+E     Use -v to get more diff
+_________________________________ test_legacy __________________________________
+test_harness.py:45: in test_legacy
+    assert result == "billing"
+E   AssertionError: assert None == 'billing'
+_______________________________ test_no_settings _______________________________
+test_harness.py:62: in test_no_settings
+    assert not flags, f"Unexpected settings: {sorted(flags)}"
+E   AssertionError: Unexpected settings: ['STRICT_MODE']
+E   assert not {'STRICT_MODE'}
+_________________________________ test_matrix __________________________________
+test_harness.py:129: in test_matrix
+    assert mismatches == 0, first
+E   AssertionError: (1800000000, b'order.paid', -3600, 'original', None, 'billing')
+E   assert 700 == 0
+=========================== short test summary info ============================
+FAILED test_harness.py::test_window - AssertionError: assert ('billing', 'bil...
+FAILED test_harness.py::test_legacy - AssertionError: assert None == 'billing'
+FAILED test_harness.py::test_no_settings - AssertionError: Unexpected setting...
+FAILED test_harness.py::test_matrix - AssertionError: (1800000000, b'order.pa...
+4 failed, 8 passed in 0.06s
+Negative control confirmed
+ruff check .
+All checks passed!
+mypy --strict .
+Success: no issues found in 8 source files
+export ROUTER=window
+pytest test_harness.py -k 'window or legacy'
+
+-301s → None | +301s → None
+.
+invoice.paid → billing
+...
+4 passed, 8 deselected in 0.01s
+Ticket 01 verified
+export ROUTER=fixed
+pytest test_ai_unit.py
+........
+8 passed in 0.01s
+pytest test_harness.py
+
+-301s → None | +301s → None
+.
+invoice.paid → billing
+.
+Unused boolean settings: none
+.........
+Matrix: 10,000 cases | 0 mismatches
+.
+12 passed in 0.04s
+Ticket 02 verified
+Verification complete
